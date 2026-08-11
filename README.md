@@ -125,8 +125,8 @@ não é necessário definir `_CRT_SECURE_NO_WARNINGS`.
 
 ## Próximos passos
 
-- [ ] Salvar a lista em `product.txt` ao sair
-- [ ] Liberar todos os nós da lista (`freeProdList`)
-- [ ] Função de busca genérica
-- [ ] Curva ABC (`TODO` em `calc.h`)
-- [ ] Validação robusta das entradas do usuário
+- Salvar a lista em `product.txt` ao sair
+- Liberar todos os nós da lista (`freeProdList`)
+- Função de busca genérica
+- Curva ABC (`TODO` em `calc.h`)
+- Validação robusta das entradas do usuário
