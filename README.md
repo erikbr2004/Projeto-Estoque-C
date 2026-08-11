@@ -1,5 +1,12 @@
 # Projeto Estoque C
 
+![C](https://img.shields.io/badge/C-C99-00599C?style=flat-square&logo=c&logoColor=white)
+![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Linux%20%7C%20WSL-lightgrey?style=flat-square)
+![Build](https://img.shields.io/badge/build-GCC%20%7C%20MSVC-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow?style=flat-square)
+![Último commit](https://img.shields.io/github/last-commit/erikbr2004/Projeto-Estoque-C?style=flat-square)
+![Tamanho do repositório](https://img.shields.io/github/repo-size/erikbr2004/Projeto-Estoque-C?style=flat-square)
+
 Sistema de controle de estoque em linha de comando, escrito em C puro (C99).
 Os produtos são carregados de um arquivo texto (`product.txt`) para uma **lista
 duplamente encadeada** em memória, onde todas as operações de cadastro, consulta
