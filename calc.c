@@ -29,7 +29,8 @@ float custoMedioEstoqueNome(ProductList* prodList, const char* name)
 		strncpy_s(nameBuf, sizeof(nameBuf), name, _TRUNCATE);
 		_strupr_s(nameBuf, sizeof(nameBuf));
 #else
-		strncpy(nameBuf, name, sizeof(nameBuf));
+		strncpy(nameBuf, name, sizeof(nameBuf) - 1);
+		nameBuf[sizeof(nameBuf) - 1] = '\0';
 		my_strupr(nameBuf);
 #endif
 		if (strcmp(current->name, nameBuf) == 0)

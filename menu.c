@@ -26,7 +26,7 @@ void menuCreateProd(ProductList* prodList)
 #else
 	system("clear");
 	printf("Enter product name: ");
-	scanf(" %[^\n]", nameCreateProd);
+	scanf(" %49[^\n]", nameCreateProd);
 	printf("Enter product price: ");
 	scanf(" %f", &priceAddProd);
 	printf("Enter product max stock quantity: ");
@@ -105,10 +105,16 @@ void menu(FILE* file, int* isRunning)
 #endif
 
 	ProductList* prodList = alocProdList();
+	if (!prodList)
+	{
+		*isRunning = 0;
+		return;
+	}
 	if (!salvarProdutos(file, prodList))
 	{
 		printf("Error loading products from file!\n");
 		*isRunning = 0;
+		freeProdList(prodList);
 		return;
 	}
 	printProdList(prodList);
@@ -165,7 +171,7 @@ void menu(FILE* file, int* isRunning)
 #else
 			system("clear");
 			printf("Enter the desired product name: ");
-			scanf(" %[^\n]", name);
+			scanf(" %49[^\n]", name);
 			system("clear");
 #endif
 			checkProdList(prodList, name);
@@ -195,7 +201,7 @@ void menu(FILE* file, int* isRunning)
 #ifdef _WIN32
 			scanf_s(" %[^\n]", name, 50);
 #else
-			scanf(" %[^\n]", name);
+			scanf(" %49[^\n]", name);
 #endif
 			float avgCost = custoMedioEstoqueNome(prodList, name);
 			if (avgCost > 0.0f)

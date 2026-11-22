@@ -2,7 +2,7 @@
 #include "action.h"
 #include <string.h>
 
-const char* PRODUCT_FORMAT_IN = "Id: %d, Name: %[^,], Price: $%f, Max Quantity: %d, Quantity: %d\n";	// String para um formato de entrada para leitura de detalhes do produto em um arquivo
+const char* PRODUCT_FORMAT_IN = "Id: %d, Name: %49[^,], Price: $%f, Max Quantity: %d, Quantity: %d\n";	// String para um formato de entrada para leitura de detalhes do produto em um arquivo
 const char* PRODUCT_FORMAT_OUT = "Id: %5d, Name: %25s, Price: $%8.2f, Max Quantity: %4d, Quantity: %4d\n";    // String para um formato de saida para impressao de detalhes do produto de um arquivo
 
 ProductList* alocProdList()
@@ -64,22 +64,23 @@ int insereProdList(ProductList* prodList, Product prod)
 int salvarProdutos(FILE* file, ProductList* prodList)
 {
 	Product prod;
+	int nRead;
 	rewind(file);
 #ifdef _WIN32
-	while (fscanf_s(file, PRODUCT_FORMAT_IN, &prod.id, prod.name, 50, &prod.price, &prod.maxQuantity, &prod.quantity) != EOF)
+	while ((nRead = fscanf_s(file, PRODUCT_FORMAT_IN, &prod.id, prod.name, 50, &prod.price, &prod.maxQuantity, &prod.quantity)) == 5)
 	{
 		if (!insereProdList(prodList, prod))
 			return 0;
 	}
 #else
-	while (fscanf(file, PRODUCT_FORMAT_IN, &prod.id, prod.name, &prod.price, &prod.maxQuantity, &prod.quantity) != EOF)
+	while ((nRead = fscanf(file, PRODUCT_FORMAT_IN, &prod.id, prod.name, &prod.price, &prod.maxQuantity, &prod.quantity)) == 5)
 	{
 		if (!insereProdList(prodList, prod))
 			return 0;
 	}
 #endif
 	
-	return 1;
+	return nRead == EOF;	// 1: reached end of file cleanly; 0: malformed line
 }
 
 int printProdList(ProductList* prodList)
@@ -114,11 +115,8 @@ int criarProdList(ProductList* prodList, char* name, float price, int maxQuantit
 		return 0;
 	}
 #else
-	if (!strcpy(prod.name, name))
-	{
-		printf("Failed to copy product name!\n");
-		return 0;
-	}
+	strncpy(prod.name, name, sizeof(prod.name) - 1);
+	prod.name[sizeof(prod.name) - 1] = '\0';
 #endif
 	prod.id = (prodList->size == 0) ? 1 : prodList->end->id + 1;
 	prod.price = price;
@@ -161,11 +159,8 @@ int criarProdIdList(ProductList* prodList, int id, char* name, float price, int 
 		return 0;
 	}
 #else
-	if (strcpy(prod.name, name))
-	{
-		printf("Failed to copy product name!\n");
-		return 0;
-	}
+	strncpy(prod.name, name, sizeof(prod.name) - 1);
+	prod.name[sizeof(prod.name) - 1] = '\0';
 #endif
 
 	if (isIdInList(prodList, id))
@@ -226,7 +221,7 @@ int removerProdList(ProductList* prodList, int idProd)
 	}
 
 	printf("Product with ID %d not found in the list!\n", idProd);
-	return 1;
+	return 0;
 }
 
 int addRmvProdList(ProductList* prodList, int idProd, int amount, int isAdd)
@@ -273,6 +268,7 @@ int checkProdList(ProductList* prodList, const char* name)
 		return 0;
 
 	Product* current = prodList->start;
+	int found = 0;
 	while (current != NULL)
 	{
 		char nameBuf[50];
@@ -280,16 +276,20 @@ int checkProdList(ProductList* prodList, const char* name)
 		strncpy_s(nameBuf, sizeof(nameBuf), name, _TRUNCATE);
 		_strupr_s(nameBuf, sizeof(nameBuf));
 #else
-		strncpy(nameBuf, name, sizeof(nameBuf));
+		strncpy(nameBuf, name, sizeof(nameBuf) - 1);
+		nameBuf[sizeof(nameBuf) - 1] = '\0';
 		my_strupr(nameBuf);
 #endif
 
 		if (strcmp(current->name, nameBuf) == 0)
+		{
 			printf(PRODUCT_FORMAT_OUT, current->id, current->name, current->price, current->maxQuantity, current->quantity);
+			found = 1;
+		}
 		current = current->next;
 	}
 
-	if (current == NULL)
+	if (!found)
 	{
 		printf("Product with name '%s' not found in the list!\n", name);
 		return 0;
@@ -299,6 +299,8 @@ int checkProdList(ProductList* prodList, const char* name)
 }
 
 void freeProdList(ProductList* list) {
+    if (!list)
+        return;
     Product* cur = list->start;
     while (cur) {
         Product* next = cur->next;

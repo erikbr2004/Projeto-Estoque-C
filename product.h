@@ -36,7 +36,7 @@ int addRmvProdList(ProductList* prodList, int idProd, int amount, int isAdd);	//
 int checkProdList(ProductList* prodList, const char* name);		// Função para verificar e exibir informações sobre um produto
 void freeProdList(ProductList* list);	// Função para remover todos os nós da lista e a lista
 
-// TODO: Remove from list, verify and fix memory leaks, add search function, create product, create product with id.
+// TODO: persist the list to product.txt on exit, add a generic search function, validate numeric input.
 
 // ---------- DEPRECATED ----------
 //void createProd(FILE* file, char* nameProd, float priceProd, int maxQuantityProd, int quantityProd);	// Função para criar uma nova entrada de produto em um arquivo

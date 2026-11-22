@@ -81,7 +81,9 @@ Id:     2, Name:                      Rice, Price: $   12.00, Max Quantity:   50
 ```
 
 O arquivo precisa existir antes da execução — o programa o abre em modo `r+` e
-encerra com erro caso não o encontre.
+encerra com erro caso não o encontre. Se alguma linha não seguir esse formato, o
+carregamento é interrompido com a mensagem `Error loading products from file!`
+e o programa encerra, liberando a memória já alocada.
 
 ---
 
@@ -116,24 +118,19 @@ não é necessário definir `_CRT_SECURE_NO_WARNINGS`.
 - **As alterações não são persistidas.** A lista é carregada do `product.txt` no
   início, mas nenhuma operação grava de volta no arquivo — ao sair, tudo o que
   foi criado, removido ou movimentado é perdido. Falta uma função de gravação
-  chamada antes do `free(prodList)` em `menu()`.
-- **Vazamento de memória na saída.** `menu()` libera apenas a struct
-  `ProductList`; os nós `Product` da lista nunca são liberados.
+  chamada antes do `freeProdList(prodList)` em `menu()`.
 - `action.c` contém a implementação antiga baseada em manipulação direta do
   arquivo e **não é usada** pelo fluxo atual. `rmvProd()` inclusive soma em vez
   de subtrair a quantidade.
 - Não há validação da entrada numérica: um valor não numérico no menu deixa o
-  `scanf` em laço infinito.
-- `checkProdList()` sempre reporta "não encontrado" ao final, mesmo tendo
-  impresso produtos correspondentes, porque testa `current == NULL` depois de
-  percorrer a lista inteira.
+  `scanf` em laço infinito. Nomes com mais de 49 caracteres são truncados (sem
+  estouro de buffer), mas o restante da linha é lido como os campos seguintes.
 - `criarProdIdList()` (criação com ID informado) está implementada, mas não é
   exposta no menu.
 
 ## Próximos passos
 
 - Salvar a lista em `product.txt` ao sair
-- Liberar todos os nós da lista (`freeProdList`)
 - Função de busca genérica
 - Curva ABC (`TODO` em `calc.h`)
 - Validação robusta das entradas do usuário

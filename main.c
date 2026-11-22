@@ -3,7 +3,7 @@
 #include "menu.h"
 #include "product.h"
 
-int main(int argc, char* argv[])
+int main(void)
 {
 	FILE* file;
 
