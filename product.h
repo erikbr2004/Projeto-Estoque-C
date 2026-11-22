@@ -34,7 +34,7 @@ int criarProdIdList(ProductList* prodList, int id, char* name, float price, int 
 int removerProdList(ProductList* prodList, int idProd);		// Função para remover um produto da lista com base no ID especificado
 int addRmvProdList(ProductList* prodList, int idProd, int amount, int isAdd);	// Função para adicionar ou remover uma quantidade específica de um produto na lista
 int checkProdList(ProductList* prodList, const char* name);		// Função para verificar e exibir informações sobre um produto
-void freeProdList(ProductList* list)	// Função para remover todos os nós da lista e a lista
+void freeProdList(ProductList* list);	// Função para remover todos os nós da lista e a lista
 
 // TODO: Remove from list, verify and fix memory leaks, add search function, create product, create product with id.
 
