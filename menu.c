@@ -209,5 +209,5 @@ void menu(FILE* file, int* isRunning)
 			break;
 		}
 	}
-	free(prodList);
+	freeProdList(prodList);
 }

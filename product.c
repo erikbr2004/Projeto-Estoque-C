@@ -298,6 +298,16 @@ int checkProdList(ProductList* prodList, const char* name)
 	return 1;
 }
 
+void freeProdList(ProductList* list) {
+    Product* cur = list->start;
+    while (cur) {
+        Product* next = cur->next;
+        free(cur);
+        cur = next;
+    }
+    free(list);
+}
+
 // ---------- DEPRECATED ----------
 
 //void createProd(FILE* file, char* nameProd, float priceProd, int maxQuantityProd, int quantityProd)
